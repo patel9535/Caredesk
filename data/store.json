@@ -1,0 +1,149 @@
+{
+  "owners": [
+    {
+      "id": "own-3001",
+      "name": "Demo Owner",
+      "flat": "A-101",
+      "phone": "+91 90000 00000",
+      "password": "owner123",
+      "createdAt": "2026-04-20T10:00:00.000Z"
+    },
+    {
+      "id": "own-2d0882",
+      "name": "Pranjal Patel",
+      "flat": "A-506",
+      "phone": "+91 9925266689",
+      "password": "123456789",
+      "createdAt": "2026-04-23T15:55:05.973Z"
+    }
+  ],
+  "complaints": [
+    {
+      "id": "cmp-1002",
+      "title": "Lift light flickering",
+      "flat": "Common Area",
+      "category": "Electrical",
+      "priority": "Medium",
+      "status": "Resolved",
+      "description": "Lights inside Tower A lift are flickering.",
+      "assignedTo": "BrightFix Electricians",
+      "createdAt": "2026-04-21T12:30:00.000Z",
+      "updatedAt": "2026-04-23T13:54:45.494Z"
+    },
+    {
+      "id": "cmp-6aaead",
+      "title": "water",
+      "flat": "A-101",
+      "category": "Plumbing",
+      "priority": "Low",
+      "status": "Resolved",
+      "description": "nikol",
+      "assignedTo": "Ramesh Plumbing Services",
+      "createdAt": "2026-04-23T13:42:23.333Z",
+      "updatedAt": "2026-04-23T13:54:27.558Z"
+    },
+    {
+      "id": "cmp-d19c46",
+      "title": "water",
+      "flat": "A-101",
+      "category": "Plumbing",
+      "priority": "Medium",
+      "status": "Resolved",
+      "description": "main",
+      "assignedTo": "",
+      "createdAt": "2026-04-23T13:51:07.366Z",
+      "updatedAt": "2026-04-23T13:54:37.505Z"
+    },
+    {
+      "id": "cmp-a21907",
+      "title": "water",
+      "flat": "A-101",
+      "category": "Plumbing",
+      "priority": "Medium",
+      "status": "Resolved",
+      "description": "dwxas",
+      "assignedTo": "",
+      "createdAt": "2026-04-23T13:58:25.002Z",
+      "updatedAt": "2026-04-23T14:20:03.058Z"
+    },
+    {
+      "id": "cmp-4267e1",
+      "title": "light",
+      "flat": "C-1010",
+      "category": "Electrical",
+      "priority": "Low",
+      "status": "Resolved",
+      "description": "didnt work",
+      "assignedTo": "",
+      "createdAt": "2026-04-23T14:03:56.391Z",
+      "updatedAt": "2026-04-23T14:20:04.197Z"
+    },
+    {
+      "id": "cmp-70e4b6",
+      "title": "sdcdsc",
+      "flat": "A-101",
+      "category": "Security",
+      "priority": "Medium",
+      "status": "Resolved",
+      "description": "mnn",
+      "assignedTo": "",
+      "createdAt": "2026-04-23T14:04:45.569Z",
+      "updatedAt": "2026-04-23T14:19:52.735Z"
+    },
+    {
+      "id": "cmp-76469a",
+      "title": "bdvfcx",
+      "flat": "A-101",
+      "category": "Plumbing",
+      "priority": "Medium",
+      "status": "Resolved",
+      "description": "efsvdcsd",
+      "assignedTo": "",
+      "createdAt": "2026-04-23T14:05:53.526Z",
+      "updatedAt": "2026-04-23T14:17:10.379Z"
+    },
+    {
+      "id": "cmp-29a42b",
+      "title": "water",
+      "flat": "A-506",
+      "category": "Plumbing",
+      "priority": "Medium",
+      "status": "Resolved",
+      "description": "escved",
+      "ownerName": "Pranjal Patel",
+      "ownerPhone": "+91 9925266689",
+      "assignedTo": "",
+      "createdAt": "2026-04-23T15:55:30.772Z",
+      "updatedAt": "2026-04-23T15:56:09.760Z"
+    }
+  ],
+  "providers": [
+    {
+      "id": "srv-2001",
+      "name": "Ramesh Plumbing Services",
+      "skill": "Plumber",
+      "phone": "+91 98765 43210",
+      "availability": "9 AM - 7 PM",
+      "rating": 4.7,
+      "notes": "Kitchen, bathroom, water tank and pipe repairs"
+    },
+    {
+      "id": "srv-2002",
+      "name": "BrightFix Electricians",
+      "skill": "Electrician",
+      "phone": "+91 91234 56780",
+      "availability": "10 AM - 8 PM",
+      "rating": 4.5,
+      "notes": "Wiring, switches, meters, lights and emergency checks"
+    },
+    {
+      "id": "srv-4ae3a4",
+      "name": "babu plumbber",
+      "skill": "plumber",
+      "phone": "2345654322",
+      "availability": "9 Am - 7 PM",
+      "rating": 4.5,
+      "notes": ""
+    }
+  ]
+}

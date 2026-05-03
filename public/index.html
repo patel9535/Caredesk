@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Society CareDesk</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <img src="/logo.svg" alt="" class="brand-mark" />
+        <div>
+          <h1>Society CareDesk</h1>
+          <p>Complaint tracking and home-service coordination</p>
+        </div>
+      </div>
+      <nav class="role-switch" aria-label="Choose user type">
+        <button id="ownerModeButton" class="role-button active" type="button">Flat Owner</button>
+        <button id="adminModeButton" class="role-button" type="button">Admin</button>
+      </nav>
+      <div class="session">
+        <span id="sessionLabel">Guest mode</span>
+        <button id="logoutButton" class="icon-button hidden" title="Sign out" aria-label="Sign out">
+          <span aria-hidden="true">X</span>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section id="ownerPage" class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Welcome to Society CareDesk</p>
+          <h2>Raise your society complaint in a few seconds.</h2>
+          <p>
+            Flat owners can submit plumbing, electrical, security, cleaning, or maintenance complaints.
+            The complaint goes directly to the admin dashboard.
+          </p>
+        </div>
+        <div class="public-panels">
+          <form id="ownerRegisterForm" class="login-panel owner-panel hidden">
+            <h3>Register Flat Owner</h3>
+            <label>
+              Owner name
+              <input name="name" placeholder="Your full name" required />
+            </label>
+            <label>
+              Flat number
+              <input name="flat" placeholder="A-101" required />
+            </label>
+            <label>
+              Phone number
+              <input name="phone" placeholder="+91 90000 00000" required />
+            </label>
+            <label>
+              Password
+              <input id="ownerRegisterPassword" name="password" type="password" autocomplete="new-password" required />
+            </label>
+            <label class="check-row">
+              <input type="checkbox" data-toggle-password="ownerRegisterPassword" />
+              Show password
+            </label>
+            <div class="form-actions compact-actions">
+              <button type="submit">Register Owner</button>
+              <button type="button" id="cancelOwnerRegister" class="secondary">Back to Login</button>
+            </div>
+            <p id="ownerRegisterMessage" class="form-message"></p>
+          </form>
+
+          <form id="ownerLoginForm" class="login-panel owner-panel">
+            <h3>Flat Owner Login</h3>
+            <label>
+              Flat number
+              <input name="flat"  autocomplete="username" required />
+            </label>
+            <label>
+              Password
+              <input id="ownerPassword" name="password"  type="password" autocomplete="current-password" required />
+            </label>
+            <label class="check-row">
+              <input type="checkbox" data-toggle-password="ownerPassword" />
+              Show password
+            </label>
+            <div class="form-actions compact-actions">
+              <button type="submit">Login as Owner</button>
+              <button type="button" id="showOwnerRegister" class="secondary">Register</button>
+            </div>
+            <p id="ownerLoginMessage" class="form-message"></p>
+          </form>
+
+          <form id="ownerComplaintForm" class="login-panel owner-panel hidden">
+            <h3>Flat Owner Complaint</h3>
+            <label>
+              Complaint title
+              <input name="title" placeholder="Water leakage in bathroom" required />
+            </label>
+            <label>
+              Flat number
+              <input id="ownerComplaintFlat" name="flat" placeholder="A-101" readonly />
+            </label>
+            <label>
+              Problem type
+              <select name="category" required>
+                <option>Plumbing</option>
+                <option>Electrical</option>
+                <option>Security</option>
+                <option>Cleaning</option>
+                <option>Maintenance</option>
+              </select>
+            </label>
+            <label>
+              Priority
+              <select name="priority" required>
+                <option>Low</option>
+                <option selected>Medium</option>
+                <option>High</option>
+              </select>
+            </label>
+            <label>
+              Details
+              <textarea name="description" placeholder="Explain the problem and location" required></textarea>
+            </label>
+            <button type="submit">Submit Complaint</button>
+            <p id="ownerComplaintMessage" class="form-message"></p>
+          </form>
+        </div>
+      </section>
+
+      <section id="adminPage" class="hero hidden">
+        <div class="hero-copy">
+          <p class="eyebrow">Admin portal</p>
+          <h2>Review complaints and manage society service contacts.</h2>
+          <p>
+            Admin can see flat-owner complaints, resolve issues, delete completed records,
+            and maintain the plumber and electrician directory.
+          </p>
+        </div>
+        <div class="public-panels">
+          <form id="loginForm" class="login-panel">
+            <h3>Admin Login</h3>
+            <a id="appidLoginButton" class="oauth-button" href="/appid/login">Login with IBM App ID</a>
+            <p id="loginMessage" class="form-message"></p>
+          </form>
+        </div>
+      </section>
+
+      <section id="adminArea" class="admin-area locked hidden">
+        <div id="lockedMessage" class="locked-message">
+          <h2>Admin login required</h2>
+          <p>Complaint records and worker details are hidden until the society secretary logs in.</p>
+        </div>
+
+        <div id="adminContent" class="admin-content hidden">
+          <section class="stats-grid" aria-label="Dashboard statistics">
+            <article>
+              <span id="totalComplaints">0</span>
+              <p>Total complaints</p>
+            </article>
+            <article>
+              <span id="openComplaints">0</span>
+              <p>Needs action</p>
+            </article>
+            <article>
+              <span id="providerCount">0</span>
+              <p>Service contacts</p>
+            </article>
+            <article>
+              <span id="resolvedCount">0</span>
+              <p>Resolved</p>
+            </article>
+          </section>
+
+          <nav class="tabs" aria-label="Application sections">
+            <button class="tab active" data-view="complaintsView">Complaints</button>
+            <button class="tab" data-view="providersView">Workers Directory</button>
+          </nav>
+
+          <section id="complaintsView" class="view active">
+            <div class="section-head">
+              <div>
+                <p class="eyebrow">Complaint module</p>
+                <h2>Resident Complaints</h2>
+              </div>
+              <select id="statusFilter" aria-label="Filter complaints by status">
+                <option value="">All Status</option>
+                <option>Open</option>
+                <option>In Progress</option>
+                <option>Resolved</option>
+              </select>
+            </div>
+
+            <div id="complaintsList" class="records"></div>
+          </section>
+
+          <section id="providersView" class="view">
+            <div class="section-head">
+              <div>
+                <p class="eyebrow">Provider module</p>
+                <h2>Plumber and Electrician Details</h2>
+              </div>
+            </div>
+
+            <form id="providerForm" class="editor">
+              <input type="hidden" name="id" />
+              <label>
+                Worker or company name
+                <input name="name" placeholder="BrightFix Electricians" required />
+              </label>
+              <label>
+                Skill
+                <input name="skill" placeholder="Electrician" required />
+              </label>
+              <label>
+                Phone
+                <input name="phone" placeholder="+91 90000 00000" required />
+              </label>
+              <label>
+                Availability
+                <input name="availability" placeholder="9 AM - 7 PM" required />
+              </label>
+              <label>
+                Rating
+                <input name="rating" type="number" min="0" max="5" step="0.1" value="4.5" />
+              </label>
+              <label class="wide">
+                Notes
+                <textarea name="notes" placeholder="Services handled, emergency support, preferred tower"></textarea>
+              </label>
+              <div class="form-actions">
+                <button type="submit">Save Worker</button>
+                <button type="button" id="resetProvider" class="secondary">Clear</button>
+              </div>
+            </form>
+
+            <div id="providersList" class="records provider-records"></div>
+          </section>
+
+        </div>
+      </section>
+    </main>
+
+    <div id="toast" role="status" aria-live="polite"></div>
+    <script src="/app.js"></script>
+  </body>
+</html>

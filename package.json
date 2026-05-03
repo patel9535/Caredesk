@@ -1,0 +1,25 @@
+{
+  "name": "society-caredesk",
+  "version": "1.0.0",
+  "description": "Cloud-ready society complaint management system with complaint and service provider CRUD.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": [
+    "complaint-management",
+    "society",
+    "ibm-cloud",
+    "aws",
+    "crud"
+  ],
+  "author": "Pranjal Patel",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "ibmcloud-appid": "^7.0.1"
+  }
+}
